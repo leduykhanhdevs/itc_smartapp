@@ -1,5 +1,12 @@
-<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><title>{{ notice.title }}</title></head>
-<body><p><a href="/notices/">← Danh sách thông báo</a></p>
-<article><h1>{{ notice.title }}</h1><p>{{ notice.created_at|date:"d/m/Y" }}</p>
-<div>{{ notice.content|linebreaks }}</div></article></body></html>
+{% extends "base.html" %}
+
+{% block title %}{{ notice.title }} | ITC SmartApp{% endblock %}
+
+{% block content %}
+<article class="detail-card">
+  <a class="text-link back-link" href="{% url 'notices:list' %}">← Danh sách thông báo</a>
+  <p class="notice-date">{{ notice.created_at|date:"d/m/Y" }}</p>
+  <h1>{{ notice.title }}</h1>
+  <div class="notice-body">{{ notice.content|linebreaks }}</div>
+</article>
+{% endblock %}

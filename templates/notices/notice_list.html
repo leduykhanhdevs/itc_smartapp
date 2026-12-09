@@ -1,6 +1,23 @@
-<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><title>Thông báo</title></head>
-<body><h1>Thông báo</h1><p><a href="/">Trang chủ</a></p>
-{% for notice in notices %}<article><h2><a href="/notices/{{ notice.pk }}/">{{ notice.title }}</a></h2>
-<p>{{ notice.created_at|date:"d/m/Y" }} — {{ notice.content|truncatewords:30 }}</p></article>
-{% empty %}<p>Chưa có thông báo nào.</p>{% endfor %}</body></html>
+{% extends "base.html" %}
+
+{% block title %}Thông báo | ITC SmartApp{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <p class="eyebrow">BẢNG TIN</p>
+  <h1>Thông báo</h1>
+  <p>Các tin mới nhất từ hệ thống.</p>
+</section>
+<div class="notice-list">
+  {% for notice in notices %}
+    <article class="notice-row">
+      <p class="notice-date">{{ notice.created_at|date:"d/m/Y" }}</p>
+      <h2><a href="{% url 'notices:detail' pk=notice.pk %}">{{ notice.title }}</a></h2>
+      <p>{{ notice.content|truncatewords:30 }}</p>
+      <a class="text-link" href="{% url 'notices:detail' pk=notice.pk %}">Đọc thông báo →</a>
+    </article>
+  {% empty %}
+    <p class="empty-state">Chưa có thông báo nào.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ITC SmartApp{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  {% include "includes/navbar.html" %}
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  {% include "includes/footer.html" %}
+</body>
+</html>

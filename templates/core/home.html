@@ -1,6 +1,29 @@
-<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><title>ITC SmartApp</title></head>
-<body><h1>ITC SmartApp</h1><p>Chào mừng bạn đến với hệ thống thông báo.</p>
-<p><a href="/notices/">Xem thông báo</a></p>
-{% for notice in notices %}<article><h2>{{ notice.title }}</h2><p>{{ notice.content|truncatewords:20 }}</p></article>
-{% empty %}<p>Chưa có thông báo nào.</p>{% endfor %}</body></html>
+{% extends "base.html" %}
+
+{% block title %}Trang chủ | ITC SmartApp{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">ITC SMARTAPP</p>
+  <h1>Thông tin mới nhất dành cho bạn</h1>
+  <p class="hero-copy">Theo dõi thông báo và cập nhật từ hệ thống ITC SmartApp.</p>
+  <a class="button" href="{% url 'notices:list' %}">Xem tất cả thông báo</a>
+</section>
+<section class="section-block">
+  <div class="section-heading">
+    <div><p class="eyebrow">CẬP NHẬT</p><h2>Thông báo mới</h2></div>
+    <a class="text-link" href="{% url 'notices:list' %}">Xem tất cả →</a>
+  </div>
+  <div class="notice-grid">
+    {% for notice in notices %}
+      <article class="notice-card">
+        <p class="notice-date">{{ notice.created_at|date:"d/m/Y" }}</p>
+        <h3><a href="{% url 'notices:detail' pk=notice.pk %}">{{ notice.title }}</a></h3>
+        <p>{{ notice.content|truncatewords:24 }}</p>
+      </article>
+    {% empty %}
+      <p class="empty-state">Chưa có thông báo nào.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
