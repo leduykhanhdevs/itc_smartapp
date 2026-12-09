@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>ITC SmartApp</title></head>
+<body><h1>ITC SmartApp</h1><p>Chào mừng bạn đến với hệ thống thông báo.</p>
+<p><a href="/notices/">Xem thông báo</a></p>
+{% for notice in notices %}<article><h2>{{ notice.title }}</h2><p>{{ notice.content|truncatewords:20 }}</p></article>
+{% empty %}<p>Chưa có thông báo nào.</p>{% endfor %}</body></html>

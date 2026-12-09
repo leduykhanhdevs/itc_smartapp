@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Thông báo</title></head>
+<body><h1>Thông báo</h1><p><a href="/">Trang chủ</a></p>
+{% for notice in notices %}<article><h2><a href="/notices/{{ notice.pk }}/">{{ notice.title }}</a></h2>
+<p>{{ notice.created_at|date:"d/m/Y" }} — {{ notice.content|truncatewords:30 }}</p></article>
+{% empty %}<p>Chưa có thông báo nào.</p>{% endfor %}</body></html>

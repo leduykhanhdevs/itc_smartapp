@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>{{ notice.title }}</title></head>
+<body><p><a href="/notices/">← Danh sách thông báo</a></p>
+<article><h1>{{ notice.title }}</h1><p>{{ notice.created_at|date:"d/m/Y" }}</p>
+<div>{{ notice.content|linebreaks }}</div></article></body></html>
