@@ -1,15 +1,23 @@
 {% load static %}
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-type="software">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Cổng thông báo ITC SmartApp, nơi theo dõi các cập nhật mới nhất.">
+  <meta name="theme-color" content="#0d302c">
   <title>{% block title %}ITC SmartApp{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
   {% include "includes/navbar.html" %}
-  <main class="container">
+  <main id="main-content">
     {% block content %}{% endblock %}
   </main>
   {% include "includes/footer.html" %}

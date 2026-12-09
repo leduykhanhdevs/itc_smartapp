@@ -3,10 +3,14 @@
 {% block title %}{{ notice.title }} | ITC SmartApp{% endblock %}
 
 {% block content %}
-<article class="detail-card">
-  <a class="text-link back-link" href="{% url 'notices:list' %}">← Danh sách thông báo</a>
-  <p class="notice-date">{{ notice.created_at|date:"d/m/Y" }}</p>
-  <h1>{{ notice.title }}</h1>
-  <div class="notice-body">{{ notice.content|linebreaks }}</div>
+<article class="detail-layout wrap">
+  <div class="detail-topline"><a class="text-link back-link" href="{% url 'notices:list' %}"><span aria-hidden="true">←</span> Tất cả thông báo</a><span class="detail-label">THÔNG BÁO ITC</span></div>
+  <div class="detail-card">
+    <div class="detail-date"><span class="card-marker" aria-hidden="true"></span><time datetime="{{ notice.created_at|date:'Y-m-d' }}">{{ notice.created_at|date:"d/m/Y" }}</time></div>
+    <h1>{{ notice.title }}</h1>
+    <div class="detail-rule"></div>
+    <div class="notice-body">{{ notice.content|linebreaks }}</div>
+    <a class="button button-primary detail-back" href="{% url 'notices:list' %}"><span aria-hidden="true">←</span> Trở lại danh sách</a>
+  </div>
 </article>
 {% endblock %}
